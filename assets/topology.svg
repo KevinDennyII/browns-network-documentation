@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="topo-title topo-desc">
+  <title id="topo-title">Blue Oak Way logical network topology</title>
+  <desc id="topo-desc">
+    ISP to Cloud Gateway Fiber to PoE switch, then home-runs to access points and Protect cameras,
+    with Home Assistant on the trusted network.
+  </desc>
+  <defs>
+    <style>
+      .box { fill: #0d2820; stroke: rgba(168,213,181,0.35); stroke-width: 1.5; }
+      .box-head { fill: rgba(201,164,92,0.16); stroke: #c9a45c; stroke-width: 1.75; }
+      .t { fill: #e8f2ec; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 13px; }
+      .th { fill: #f7fbf8; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 15px; font-weight: 700; }
+      .ts { fill: #a8d5b5; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 11px; }
+      .wire { fill: none; stroke: #7cb88a; stroke-width: 2; }
+      .wifi { fill: none; stroke: #9bb5aa; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .chip { fill: #1a3d32; stroke: rgba(168,213,181,0.4); }
+    </style>
+  </defs>
+  <rect width="1000" height="560" fill="#071410"/>
+  <text x="28" y="36" class="th">Blue Oak Way — logical topology</text>
+  <text x="28" y="56" class="ts">Same idea as a classic rack diagram: wired spine first, Wi‑Fi only for clients</text>
+
+  <!-- ISP -->
+  <rect class="chip" x="40" y="240" width="110" height="70" rx="8"/>
+  <text x="72" y="272" class="t">ISP / ONT</text>
+  <text x="58" y="292" class="ts">fiber handoff</text>
+
+  <path class="wire" d="M150 275 H210"/>
+
+  <!-- Head-end -->
+  <rect class="box-head" x="210" y="120" width="220" height="310" rx="10"/>
+  <text x="250" y="150" class="th">Utility / Drop Zone</text>
+  <text x="268" y="170" class="ts">rack / shelf head-end</text>
+
+  <rect class="chip" x="235" y="190" width="170" height="50" rx="6"/>
+  <text x="255" y="220" class="t">Cloud Gateway Fiber</text>
+
+  <rect class="chip" x="235" y="255" width="170" height="50" rx="6"/>
+  <text x="268" y="285" class="t">Pro Max 16 PoE</text>
+
+  <rect class="chip" x="235" y="320" width="170" height="50" rx="6"/>
+  <text x="248" y="350" class="t">Home Assistant host</text>
+
+  <rect class="chip" x="235" y="385" width="170" height="30" rx="6"/>
+  <text x="295" y="405" class="t">UPS</text>
+
+  <path class="wire" d="M320 240 V255"/>
+  <path class="wire" d="M280 305 H200 V345 H235"/>
+
+  <!-- Zones -->
+  <rect class="box" x="520" y="80" width="420" height="120" rx="10"/>
+  <text x="540" y="108" class="th">Living / Great Room / Kitchen</text>
+  <rect class="chip" x="540" y="125" width="100" height="48" rx="6"/>
+  <text x="565" y="154" class="t">U7 Pro</text>
+  <rect class="chip" x="660" y="125" width="120" height="48" rx="6"/>
+  <text x="678" y="154" class="t">TV / media drop</text>
+  <text x="800" y="150" class="ts">Apple TV / phones</text>
+  <text x="800" y="168" class="ts">on Trusted Wi‑Fi</text>
+  <path class="wire" d="M430 220 H500 V140 H540"/>
+  <path class="wifi" d="M640 149 H790"/>
+
+  <rect class="box" x="520" y="220" width="200" height="110" rx="10"/>
+  <text x="540" y="248" class="th">Primary wing</text>
+  <rect class="chip" x="545" y="265" width="100" height="42" rx="6"/>
+  <text x="560" y="291" class="t">U7 Pro/Lite</text>
+  <path class="wire" d="M430 275 H520"/>
+
+  <rect class="box" x="740" y="220" width="200" height="110" rx="10"/>
+  <text x="760" y="248" class="th">Bed 3/4 / Bonus</text>
+  <rect class="chip" x="770" y="265" width="90" height="42" rx="6"/>
+  <text x="790" y="291" class="t">U7 Lite</text>
+  <path class="wire" d="M430 300 H500 V275 H740"/>
+
+  <rect class="box" x="520" y="350" width="420" height="140" rx="10"/>
+  <text x="540" y="378" class="th">Protect — porch · driveway · patio · garage</text>
+  <rect class="chip" x="540" y="395" width="90" height="42" rx="6"/>
+  <text x="552" y="421" class="t">Doorbell</text>
+  <rect class="chip" x="650" y="395" width="90" height="42" rx="6"/>
+  <text x="662" y="421" class="t">G6 cams</text>
+  <rect class="chip" x="760" y="395" width="110" height="42" rx="6"/>
+  <text x="775" y="421" class="t">Camera VLAN</text>
+  <text x="540" y="465" class="ts">PoE home-runs only · no Wi‑Fi cameras in this plan</text>
+  <path class="wire" d="M320 305 H480 V420 H540"/>
+
+  <text x="28" y="530" class="ts">Solid = Cat6A/PoE · Dashed = Wi‑Fi clients · HA reaches IoT VLAN by design</text>
+</svg>

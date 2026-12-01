@@ -5,11 +5,11 @@
   --leaf-bright: #a8d5b5;
   --oak: #c9a45c;
   --oak-soft: #e2c98a;
-  --mist: #d7e6df;
-  --fog: #9bb5aa;
+  --mist: #e8f2ec;
+  --fog: #c2d4cb;
   --line: rgba(168, 213, 181, 0.18);
-  --font-display: 'Syne', system-ui, sans-serif;
-  --font-body: 'Sora', system-ui, sans-serif;
+  --font-display: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
@@ -43,8 +43,12 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.1875rem);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   color: var(--mist);
   background:
     radial-gradient(ellipse 90% 60% at 10% -10%, rgba(124, 184, 138, 0.18), transparent 55%),
@@ -88,9 +92,10 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.15;
-  color: #f2f7f4;
-  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #f7fbf8;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 p {
@@ -207,17 +212,19 @@ p {
 .hero-brand {
   position: relative;
   margin: 0 0 var(--space-4);
-  max-width: 14ch;
-  font-size: clamp(2.8rem, 9vw, 5.6rem);
-  font-weight: 800;
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 7vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .hero-lede {
   position: relative;
-  max-width: 36rem;
+  max-width: 38rem;
   margin: 0 0 var(--space-5);
-  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-  color: var(--fog);
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
+  line-height: 1.65;
+  color: var(--mist);
 }
 
 .hero-actions {
@@ -384,7 +391,8 @@ p {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 1rem;
+  line-height: 1.55;
   min-width: 40rem;
 }
 
@@ -393,8 +401,8 @@ th {
   padding: var(--space-3) var(--space-2);
   color: var(--oak-soft);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--line);
 }
@@ -648,6 +656,122 @@ code {
   color: var(--mist);
   font-size: 1rem;
   max-width: 44rem;
+}
+
+.diagram {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+}
+
+.diagram img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #071410;
+}
+
+.diagram figcaption {
+  margin-top: var(--space-2);
+  color: var(--fog);
+  font-size: 0.95rem;
+  max-width: 48rem;
+  line-height: 1.55;
+}
+
+.schematic-viewer {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0a1814;
+}
+
+.schematic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 20, 16, 0.92);
+}
+
+.zoom-btn {
+  min-height: 2.4rem;
+  min-width: 2.4rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(124, 184, 138, 0.12);
+  color: var(--mist);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zoom-btn:hover {
+  border-color: var(--leaf);
+  color: var(--leaf-bright);
+  background: rgba(124, 184, 138, 0.22);
+}
+
+.zoom-level {
+  color: var(--oak-soft);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5rem;
+}
+
+.schematic-hint {
+  margin-left: auto;
+  color: var(--fog);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.schematic-stage {
+  position: relative;
+  height: min(70vh, 36rem);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  background:
+    linear-gradient(45deg, #dfe8e3 25%, transparent 25%),
+    linear-gradient(-45deg, #dfe8e3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dfe8e3 75%),
+    linear-gradient(-45deg, transparent 75%, #dfe8e3 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  background-color: #f4f7f5;
+}
+
+.schematic-stage:focus-visible {
+  box-shadow: inset var(--focus-ring);
+}
+
+.schematic-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.schematic-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  width: auto;
+  height: auto;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  will-change: transform;
+}
+
+.diagram-zoomable > .schematic-viewer img {
+  border: none;
+  border-radius: 0;
 }
 
 .site-footer {

@@ -103,7 +103,150 @@ function initNav() {
   window.addEventListener('scroll', onScroll, { passive: true })
 }
 
+function initSchematicZoom() {
+  const viewer = document.getElementById('schematic-viewer')
+  if (!viewer) return
+
+  const stage = viewer.querySelector('.schematic-stage')
+  const image = viewer.querySelector('.schematic-image')
+  const levelEl = viewer.querySelector('.zoom-level')
+  if (!stage || !image || !levelEl) return
+
+  const MIN = 0.25
+  const MAX = 8
+  let scale = 1
+  let x = 0
+  let y = 0
+  let dragging = false
+  let moved = false
+  let lastX = 0
+  let lastY = 0
+
+  function applyTransform() {
+    image.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`
+    levelEl.textContent = `${Math.round(scale * 100)}%`
+  }
+
+  function fitToStage() {
+    const sw = stage.clientWidth || 1
+    const sh = stage.clientHeight || 1
+    const iw = image.naturalWidth || image.width || 1
+    const ih = image.naturalHeight || image.height || 1
+    scale = Math.min(sw / iw, sh / ih) * 0.96
+    scale = Math.max(MIN, Math.min(MAX, scale))
+    x = 0
+    y = 0
+    applyTransform()
+  }
+
+  function stageCenter() {
+    const rect = stage.getBoundingClientRect()
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    }
+  }
+
+  function zoomAt(factor, clientX, clientY) {
+    const rect = stage.getBoundingClientRect()
+    const cx = clientX - rect.left - rect.width / 2
+    const cy = clientY - rect.top - rect.height / 2
+    const next = Math.max(MIN, Math.min(MAX, scale * factor))
+    const ratio = next / scale
+    x = cx - (cx - x) * ratio
+    y = cy - (cy - y) * ratio
+    scale = next
+    applyTransform()
+  }
+
+  function ready() {
+    fitToStage()
+  }
+
+  if (image.complete && image.naturalWidth > 0) ready()
+  else image.addEventListener('load', ready, { once: true })
+
+  viewer.querySelectorAll('[data-zoom-action]').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault()
+      event.stopPropagation()
+      const action = btn.getAttribute('data-zoom-action')
+      const center = stageCenter()
+      if (action === 'in') zoomAt(1.25, center.x, center.y)
+      else if (action === 'out') zoomAt(1 / 1.25, center.x, center.y)
+      else if (action === 'reset') fitToStage()
+    })
+  })
+
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      event.preventDefault()
+      const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12
+      zoomAt(factor, event.clientX, event.clientY)
+    },
+    { passive: false },
+  )
+
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return
+    dragging = true
+    moved = false
+    lastX = event.clientX
+    lastY = event.clientY
+    stage.classList.add('is-dragging')
+    stage.setPointerCapture(event.pointerId)
+  })
+
+  stage.addEventListener('pointermove', (event) => {
+    if (!dragging) return
+    const dx = event.clientX - lastX
+    const dy = event.clientY - lastY
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true
+    x += dx
+    y += dy
+    lastX = event.clientX
+    lastY = event.clientY
+    applyTransform()
+  })
+
+  const endDrag = (event) => {
+    if (!dragging) return
+    dragging = false
+    stage.classList.remove('is-dragging')
+    if (stage.hasPointerCapture?.(event.pointerId)) {
+      stage.releasePointerCapture(event.pointerId)
+    }
+    // Tap zooms in once so click feedback is obvious
+    if (!moved) zoomAt(1.35, event.clientX, event.clientY)
+  }
+
+  stage.addEventListener('pointerup', endDrag)
+  stage.addEventListener('pointercancel', endDrag)
+
+  stage.addEventListener('keydown', (event) => {
+    const center = stageCenter()
+    if (event.key === '+' || event.key === '=') {
+      event.preventDefault()
+      zoomAt(1.25, center.x, center.y)
+    }
+    if (event.key === '-' || event.key === '_') {
+      event.preventDefault()
+      zoomAt(1 / 1.25, center.x, center.y)
+    }
+    if (event.key === '0') {
+      event.preventDefault()
+      fitToStage()
+    }
+  })
+
+  window.addEventListener('resize', () => {
+    fitToStage()
+  })
+}
+
 renderEstimates()
 renderBom()
 renderStockNote()
 initNav()
+initSchematicZoom()

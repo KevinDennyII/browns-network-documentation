@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" role="img" aria-labelledby="overlay-title overlay-desc">
+  <title id="overlay-title">Blue Oak Way device placement and Cat6A home-runs</title>
+  <desc id="overlay-desc">
+    Proposed UniFi access points, Protect cameras, doorbell, and Home Assistant host
+    with home-run Ethernet back to the Utility / Drop Zone rack.
+  </desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7cb88a"/>
+    </marker>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .room { fill: rgba(13,40,32,0.35); stroke: rgba(168,213,181,0.35); stroke-width: 1.5; }
+      .run { fill: none; stroke: #7cb88a; stroke-width: 2; stroke-dasharray: 6 4; opacity: 0.9; }
+      .run-cam { stroke: #c9a45c; }
+      .label { fill: #d7e6df; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 12px; }
+      .label-sm { fill: #9bb5aa; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 11px; }
+      .title { fill: #f2f7f4; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+      .sub { fill: #a8d5b5; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" fill="#071410"/>
+  <text x="28" y="34" class="title">Blue Oak Way — placement &amp; home-run wiring</text>
+  <text x="28" y="54" class="sub">Solid idea: every PoE device home-runs to Utility / Drop Zone (not daisy-chained)</text>
+
+  <!-- Simplified floor outline from electrical schematic -->
+  <g transform="translate(40,80)">
+    <!-- Patio -->
+    <rect class="room" x="0" y="160" width="110" height="220" rx="4"/>
+    <text x="18" y="270" class="label-sm">Ext. patio</text>
+
+    <!-- Primary -->
+    <rect class="room" x="110" y="300" width="160" height="180" rx="4"/>
+    <text x="145" y="395" class="label-sm">Primary</text>
+
+    <!-- Bed 3/4 / Bonus -->
+    <rect class="room" x="110" y="40" width="200" height="120" rx="4"/>
+    <text x="155" y="105" class="label-sm">Bed 3 / 4 / Bonus</text>
+
+    <!-- Great Room -->
+    <rect class="room" x="270" y="220" width="220" height="260" rx="4"/>
+    <text x="335" y="360" class="label-sm">Great Room</text>
+
+    <!-- Kitchen / Breakfast -->
+    <rect class="room" x="310" y="80" width="180" height="140" rx="4"/>
+    <text x="355" y="155" class="label-sm">Kitchen</text>
+
+    <!-- Media / Study / Dining -->
+    <rect class="room" x="490" y="160" width="120" height="140" rx="4"/>
+    <text x="515" y="235" class="label-sm">Media</text>
+    <rect class="room" x="490" y="300" width="120" height="100" rx="4"/>
+    <text x="520" y="355" class="label-sm">Study</text>
+
+    <!-- Drop Zone / Utility (RACK) -->
+    <rect class="room" x="610" y="140" width="130" height="160" rx="4" style="stroke:#c9a45c;stroke-width:2.5;fill:rgba(201,164,92,0.12)"/>
+    <text x="625" y="210" class="label">Utility / Drop</text>
+    <text x="640" y="228" class="label-sm">RACK HEAD-END</text>
+
+    <!-- Bedroom 2 -->
+    <rect class="room" x="610" y="360" width="140" height="120" rx="4"/>
+    <text x="645" y="425" class="label-sm">Bedroom 2</text>
+
+    <!-- Garages -->
+    <rect class="room" x="740" y="120" width="200" height="200" rx="4"/>
+    <text x="800" y="215" class="label-sm">3-car garage</text>
+    <rect class="room" x="780" y="40" width="160" height="80" rx="4"/>
+    <text x="815" y="85" class="label-sm">4th garage</text>
+
+    <!-- Porch / foyer -->
+    <rect class="room" x="490" y="400" width="100" height="80" rx="4"/>
+    <text x="515" y="445" class="label-sm">Porch</text>
+
+    <!-- Cov'd patio rear of kitchen -->
+    <rect class="room" x="310" y="20" width="120" height="60" rx="4"/>
+    <text x="330" y="55" class="label-sm">Cov'd patio</text>
+
+    <!-- Head-end point -->
+    <circle cx="675" cy="220" r="10" fill="#c9a45c" filter="url(#soft)"/>
+    <text x="692" y="225" class="label">UCG + PoE SW + HA</text>
+
+    <!-- Home-run paths (schematic attic routes) -->
+    <path class="run" d="M380 340 C 480 300, 580 250, 665 225"/>
+    <path class="run" d="M210 100 C 360 80, 520 140, 665 215"/>
+    <path class="run" d="M190 380 C 320 420, 520 300, 665 230"/>
+    <path class="run" d="M680 420 C 690 340, 690 280, 675 235"/>
+    <path class="run run-cam" d="M540 455 C 580 400, 640 300, 675 235"/>
+    <path class="run run-cam" d="M820 200 C 760 200, 720 210, 685 220"/>
+    <path class="run run-cam" d="M900 80 C 820 100, 740 180, 685 215"/>
+    <path class="run run-cam" d="M60 270 C 180 250, 400 240, 665 220"/>
+    <path class="run" d="M370 50 C 450 90, 560 150, 665 215"/>
+
+    <!-- APs -->
+    <g filter="url(#soft)">
+      <circle cx="380" cy="340" r="14" fill="#7cb88a"/>
+      <text x="374" y="344" class="label" style="fill:#071410;font-weight:700;font-size:11px">AP</text>
+      <text x="360" y="318" class="label">U7 Pro</text>
+
+      <circle cx="210" cy="100" r="14" fill="#7cb88a"/>
+      <text x="204" y="104" class="label" style="fill:#071410;font-weight:700;font-size:11px">AP</text>
+      <text x="175" y="78" class="label">U7 Lite</text>
+
+      <circle cx="190" cy="380" r="14" fill="#7cb88a"/>
+      <text x="184" y="384" class="label" style="fill:#071410;font-weight:700;font-size:11px">AP</text>
+      <text x="145" y="358" class="label">U7 Pro/Lite</text>
+
+      <circle cx="680" cy="420" r="12" fill="#5a9a6c"/>
+      <text x="674" y="424" class="label" style="fill:#071410;font-weight:700;font-size:10px">AP</text>
+      <text x="655" y="400" class="label-sm">U7 Lite</text>
+
+      <circle cx="370" cy="50" r="12" fill="#a8d5b5" stroke="#0b1f1a" stroke-width="1"/>
+      <text x="362" y="54" class="label" style="fill:#071410;font-weight:700;font-size:9px">OUT</text>
+      <text x="330" y="28" class="label-sm">Outdoor AP opt.</text>
+    </g>
+
+    <!-- Cameras + doorbell -->
+    <g filter="url(#soft)">
+      <rect x="528" y="442" width="24" height="24" rx="4" fill="#c9a45c"/>
+      <text x="533" y="458" class="label" style="fill:#071410;font-weight:700;font-size:10px">DB</text>
+      <text x="500" y="430" class="label">Doorbell Lite</text>
+
+      <polygon points="820,200 836,208 820,216 804,208" fill="#e2c98a"/>
+      <text x="790" y="188" class="label">G6 Bullet</text>
+
+      <polygon points="900,80 916,88 900,96 884,88" fill="#e2c98a"/>
+      <text x="860" y="68" class="label">G6 Bullet</text>
+
+      <polygon points="60,270 76,278 60,286 44,278" fill="#e2c98a"/>
+      <text x="20" y="258" class="label">G6 Turret</text>
+
+      <polygon points="500,120 516,128 500,136 484,128" fill="#e2c98a"/>
+      <text x="470" y="108" class="label">G6 Turret</text>
+      <path class="run run-cam" d="M500 128 C 560 150, 620 190, 665 215"/>
+    </g>
+
+    <!-- Camera FOV wedges (HomeWise-style hint) -->
+    <path d="M540 455 L500 520 L580 520 Z" fill="rgba(201,164,92,0.18)" stroke="none"/>
+    <path d="M820 208 L780 280 L880 280 Z" fill="rgba(201,164,92,0.15)" stroke="none"/>
+    <path d="M60 278 L10 220 L10 340 Z" fill="rgba(201,164,92,0.15)" stroke="none"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(40,640)">
+    <circle cx="8" cy="0" r="8" fill="#7cb88a"/>
+    <text x="24" y="4" class="label">Access point (PoE Cat6A)</text>
+    <rect x="220" y="-8" width="14" height="14" rx="3" fill="#c9a45c"/>
+    <text x="242" y="4" class="label">Doorbell / camera</text>
+    <line x1="420" y1="0" x2="470" y2="0" class="run" style="stroke-width:2.5"/>
+    <text x="480" y="4" class="label">Home-run to rack</text>
+    <path d="M680 -10 L700 10 L720 -10 Z" fill="rgba(201,164,92,0.35)"/>
+    <text x="732" y="4" class="label">Camera coverage wedge</text>
+  </g>
+</svg>

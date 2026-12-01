@@ -5,3 +5,4 @@ dist/
 *.log
 plans/
 house-plans.txt
+assets/reference-*

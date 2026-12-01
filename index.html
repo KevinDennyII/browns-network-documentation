@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A UniFi + Home Assistant network and automation plan for 8021 Blue Oak Way — VLANs, security cameras, Apple Home, and rough estimates."
+      content="A UniFi + Home Assistant network and automation plan for Blue Oak Way — VLANs, device placement drawings, Apple Home, and rough estimates."
     />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
-    <title>Blue Oak Network — Plan for Sean</title>
+    <title>Blue Oak Network — Home plan</title>
   </head>
   <body>
     <header class="site-header">
@@ -27,6 +27,7 @@
         <ul class="nav-list">
           <li><a href="#approach">Approach</a></li>
           <li><a href="#house">House</a></li>
+          <li><a href="#wiring">Wiring</a></li>
           <li><a href="#vlans">VLANs</a></li>
           <li><a href="#estimates">Estimates</a></li>
           <li><a href="#next">Next steps</a></li>
@@ -40,16 +41,16 @@
           <div class="hero-orb"></div>
           <div class="hero-grid"></div>
         </div>
-        <p class="kicker reveal">Plan for Sean · 8021 Blue Oak Way</p>
+        <p class="kicker reveal">Home network plan · Blue Oak Way</p>
         <h1 id="hero-brand" class="hero-brand reveal">Blue Oak Network</h1>
         <p class="hero-lede reveal-delay">
           Secure by design. Automated on purpose. UniFi for the pipes and Protect.
           Home Assistant for the brain — still reachable from Siri and Google when
-          the Apple household wants it.
+          an Apple household wants it.
         </p>
         <div class="hero-actions reveal-delay">
-          <a class="btn btn-primary" href="#estimates">See phased estimates</a>
-          <a class="btn btn-ghost" href="#vlans">VLAN layout</a>
+          <a class="btn btn-primary" href="#wiring">See placement drawings</a>
+          <a class="btn btn-ghost" href="#estimates">Phased estimates</a>
         </div>
       </section>
 
@@ -57,10 +58,10 @@
         <p class="eyebrow">Why this stack</p>
         <h2 id="approach-title">Secure by design. Automated on purpose.</h2>
         <p class="lead">
-          Sean asked for pointers on VLANs, security, and automation — and said he
-          does not want “maintenance free.” That is the right attitude for UniFi +
-          Home Assistant: local control, Apple-family friendly, and a network you
-          can actually understand.
+          The brief was clear: help plan VLANs, security, and automation — and do
+          not chase “maintenance free.” That is the right attitude for UniFi + Home
+          Assistant: local control, Apple-family friendly, and a network you can
+          actually understand.
         </p>
 
         <div class="split">
@@ -117,11 +118,9 @@
 
       <section id="house" class="section" aria-labelledby="house-title">
         <p class="eyebrow">From the electrical redlines</p>
-        <h2 id="house-title">8021 Blue Oak Way</h2>
-        <p class="meta">
-          Sean Brown · Monticello Homes · ~6,058 sq ft covered on a ~1‑acre lot
-        </p>
-        <p class="lead">Single-story ranch with vaulted Great Room</p>
+        <h2 id="house-title">Blue Oak Way</h2>
+        <p class="meta">~6,058 sq ft covered · ~1‑acre lot · single-story ranch</p>
+        <p class="lead">Vaulted Great Room, garage wing, and slab-on-grade construction</p>
         <ul class="bullet-list">
           <li>Primary + 3 bedrooms, Media, Study, Bonus, Drop Zone</li>
           <li>3-car + 4th-car garage wing; long east driveway</li>
@@ -141,9 +140,91 @@
         </aside>
       </section>
 
+      <section id="wiring" class="section" aria-labelledby="wiring-title">
+        <p class="eyebrow">Drawings before drill bits</p>
+        <h2 id="wiring-title">Schematic, placement &amp; wiring</h2>
+        <p class="lead">
+          Pros put devices and cable runs on the real floor plan first — then a
+          logical topology so the rack makes sense. The gold standard for a full
+          construction set is
+          <a href="https://www.homewisetx.com/documentation/" rel="noopener noreferrer"
+            >HomeWise Automation’s drawing package</a
+          >
+          (devices + camera FOV wedges on the architect’s plan, pre-wire/patch
+          schedules, rack elevations). CEDIA’s residential cabling guidance and the
+          <a href="https://design.ui.com/" rel="noopener noreferrer">UniFi Design Center</a>
+          are useful companions. Your older Ideal Nursing topology on
+          <a href="https://ohhdennyservices.com/about" rel="noopener noreferrer"
+            >ohhdennyservices.com/about</a
+          >
+          is the same teaching idea: central head-end, solid home-runs to APs,
+          dashed Wi‑Fi only for clients.
+        </p>
+
+        <figure class="diagram diagram-zoomable">
+          <div
+            id="schematic-viewer"
+            class="schematic-viewer"
+            role="region"
+            aria-label="Zoomable electrical schematic"
+          >
+            <div class="schematic-toolbar">
+              <button type="button" class="zoom-btn" data-zoom-action="out" aria-label="Zoom out">−</button>
+              <button type="button" class="zoom-btn" data-zoom-action="in" aria-label="Zoom in">+</button>
+              <button type="button" class="zoom-btn" data-zoom-action="reset" aria-label="Reset zoom">Reset</button>
+              <span class="zoom-level" aria-live="polite">100%</span>
+              <span class="schematic-hint">Scroll to zoom · drag to pan</span>
+            </div>
+            <div class="schematic-stage" tabindex="0">
+              <img
+                class="schematic-image"
+                src="assets/blue-oak-floor-plan.png"
+                alt="Blue Oak Way first-floor electrical schematic used as the base for network planning"
+                width="2244"
+                height="1452"
+                draggable="false"
+              />
+            </div>
+          </div>
+          <figcaption>
+            Exact electrical schematic (title block cropped for privacy) — Utility /
+            Drop Zone is the natural rack head-end.
+          </figcaption>
+        </figure>
+
+        <figure class="diagram">
+          <img
+            src="assets/placement-overlay.svg"
+            alt="Proposed access point, camera, and doorbell locations with Cat6A home-runs to the Utility Drop Zone rack"
+            width="1100"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption>
+            Placement sketch on the room layout: green = APs, gold = Protect /
+            doorbell, dashed lines = Cat6A home-runs to the rack. Soft wedges hint
+            camera coverage the way a HomeWise E2 sheet would.
+          </figcaption>
+        </figure>
+
+        <figure class="diagram">
+          <img
+            src="assets/topology.svg"
+            alt="Logical topology from ISP through Cloud Gateway and PoE switch to access points and cameras"
+            width="1000"
+            height="560"
+            loading="lazy"
+          />
+          <figcaption>
+            Logical topology (OhhDenny-style rack diagram): solid = PoE/Ethernet,
+            dashed = Wi‑Fi clients on Trusted.
+          </figcaption>
+        </figure>
+      </section>
+
       <section id="vlans" class="section" aria-labelledby="vlan-title">
         <p class="eyebrow">Segmentation</p>
-        <h2 id="vlan-title">VLAN map Sean can maintain</h2>
+        <h2 id="vlan-title">VLAN map you can maintain</h2>
         <p class="lead">
           Five networks is enough for an Apple household without becoming a lab
           project. Firewall: IoT and cameras cannot initiate to Trusted; Home
@@ -263,7 +344,7 @@
                 Outdoor AP (optional) + G6 Bullet on driveway approach
               </p>
               <p class="place-why">
-                Long driveway from Blue Oak Way; masonry kills indoor AP spill.
+                Long driveway off Blue Oak Way; masonry kills indoor AP spill.
               </p>
             </div>
           </li>
@@ -348,7 +429,7 @@
       </section>
 
       <section id="next" class="section" aria-labelledby="next-title">
-        <p class="eyebrow">How to help Sean</p>
+        <p class="eyebrow">How to move forward</p>
         <h2 id="next-title">Next steps</h2>
         <div class="next-grid">
           <article>
@@ -376,8 +457,8 @@
           <article>
             <h3>4. Keep a maintenance rhythm</h3>
             <p>
-              Quarterly UniFi + HA updates, Protect retention check, IoT inventory.
-              Matches what Sean asked for.
+              Quarterly UniFi + HA updates, Protect retention check, IoT inventory —
+              matching the “not maintenance free” preference.
             </p>
           </article>
         </div>
@@ -385,13 +466,13 @@
         <div class="reply">
           <h3>Reply you can send</h3>
           <blockquote>
-            Morning — happy to help plan this. For your place I’d go UniFi for the
+            Morning — happy to help plan this. For Blue Oak Way I’d go UniFi for the
             network and cameras (solid security, no monthly fees) and Home Assistant
             for automation so you still get Siri / Google with the Apple gear. We’ll
             split Trusted / IoT / Cameras / Guest VLANs, put the brain in the utility
             area near the Drop Zone, and phase it so you’re never down. G4 doorbells
-            are out of stock right now; Doorbell Lite is available. I put ideas and
-            rough estimates on a simple page we can walk through together.
+            are out of stock right now; Doorbell Lite is available. I sketched
+            placement and wiring on a simple page we can walk through together.
           </blockquote>
         </div>
       </section>
@@ -399,8 +480,7 @@
 
     <footer class="site-footer">
       <p>
-        Blue Oak Network · draft plan for Sean Brown · not a formal quote · prices
-        change
+        Blue Oak Network · draft home plan · not a formal quote · prices change
       </p>
     </footer>
 

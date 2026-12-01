@@ -1,34 +1,44 @@
 # Blue Oak Network
 
-A simple static plan site for Sean Brown’s home network and automation at **8021 Blue Oak Way** — UniFi + Home Assistant, VLANs, Protect cameras, and rough estimates.
+A simple static plan site for a **Blue Oak Way** home network and automation build — UniFi + Home Assistant, VLANs, Protect cameras, placement/wiring drawings, and rough estimates.
+
+Personal names and street numbers are intentionally omitted from the public page. The electrical schematic is included with the title block cropped.
 
 ## Stack
 
-Plain **HTML / CSS / JS**. No build step. ES modules load `js/plan.js` so the BOM and estimates stay easy to edit.
+Plain **HTML / CSS / JS**. No build step.
 
 ## Preview locally
-
-Because the page uses ES modules, serve the folder (opening `index.html` via `file://` may block scripts):
 
 ```bash
 python3 -m http.server 5173
 ```
 
-Then open [http://localhost:5173](http://localhost:5173).
+Open [http://localhost:5173](http://localhost:5173).
 
 ## Edit content
 
 | File | What |
 |------|------|
-| `index.html` | Copy, VLAN table, placement, next steps |
+| `index.html` | Copy, VLAN table, placement, drawings, next steps |
 | `js/plan.js` | BOM prices, phases, doorbell stock notes |
 | `css/styles.css` | Look and layout |
+| `assets/placement-overlay.svg` | Device placement + home-run sketch |
+| `assets/topology.svg` | Logical rack topology |
+| `assets/blue-oak-floor-plan.png` | Cropped electrical schematic |
 
 ## Publish
 
-Drop the repo (minus `plans/` — gitignored) on any static host: GitHub Pages, Netlify, Cloudflare Pages, S3, etc. Point the host at the project root.
+Static host from repo root (GitHub Pages, Netlify, Cloudflare Pages). Branch: `main`. Build command: empty. Publish directory: `.`
+
+## Drawing references
+
+- [HomeWise Automation — documentation set](https://www.homewisetx.com/documentation/) (devices + FOV on architect plans, schedules, rack elevations)
+- [CEDIA smart home wiring guidance](https://cedia.org/en-us/smart-home-professionals/news/the-ultimate-smart-home-wiring-guide/)
+- [UniFi Design Center](https://design.ui.com/)
+- Classic OhhDenny topology style: [ohhdennyservices.com/about](https://ohhdennyservices.com/about)
 
 ## Notes
 
-- Doorbell stock was checked against [store.ui.com](https://store.ui.com) (US). Re-check before ordering — G4 Doorbell Pro was notify-only; **Doorbell Lite** was in stock.
-- House plan PDFs/images stay local under `plans/` and are gitignored so the public site does not ship floor plans.
+- Doorbell stock was checked against [store.ui.com](https://store.ui.com) (US). Re-check before ordering.
+- Full PDF/plan sources stay local under `plans/` (gitignored).

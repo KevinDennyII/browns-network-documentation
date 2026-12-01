@@ -1,9 +1,7 @@
 /** Prices checked against store.ui.com US list (Nov 2026). Confirm cart before ordering. */
 
 export const house = {
-  address: '8021 Blue Oak Way',
-  resident: 'Sean Brown',
-  builder: 'Monticello Homes',
+  address: 'Blue Oak Way',
   lotSqFt: 43952,
   coveredSqFt: 6058,
 }
