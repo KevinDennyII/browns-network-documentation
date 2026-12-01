@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A UniFi + Home Assistant network and automation plan for 8021 Blue Oak Way — VLANs, security cameras, Apple Home, and rough estimates."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Blue Oak Network — Plan for Sean</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Blue Oak Network
+      </a>
+      <nav aria-label="Page">
+        <ul class="nav-list">
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#house">House</a></li>
+          <li><a href="#vlans">VLANs</a></li>
+          <li><a href="#estimates">Estimates</a></li>
+          <li><a href="#next">Next steps</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="top" class="hero" aria-labelledby="hero-brand">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-orb"></div>
+          <div class="hero-grid"></div>
+        </div>
+        <p class="kicker reveal">Plan for Sean · 8021 Blue Oak Way</p>
+        <h1 id="hero-brand" class="hero-brand reveal">Blue Oak Network</h1>
+        <p class="hero-lede reveal-delay">
+          Secure by design. Automated on purpose. UniFi for the pipes and Protect.
+          Home Assistant for the brain — still reachable from Siri and Google when
+          the Apple household wants it.
+        </p>
+        <div class="hero-actions reveal-delay">
+          <a class="btn btn-primary" href="#estimates">See phased estimates</a>
+          <a class="btn btn-ghost" href="#vlans">VLAN layout</a>
+        </div>
+      </section>
+
+      <section id="approach" class="section" aria-labelledby="approach-title">
+        <p class="eyebrow">Why this stack</p>
+        <h2 id="approach-title">Secure by design. Automated on purpose.</h2>
+        <p class="lead">
+          Sean asked for pointers on VLANs, security, and automation — and said he
+          does not want “maintenance free.” That is the right attitude for UniFi +
+          Home Assistant: local control, Apple-family friendly, and a network you
+          can actually understand.
+        </p>
+
+        <div class="split">
+          <article>
+            <h3>Ubiquiti UniFi</h3>
+            <p>
+              One ecosystem for routing, Wi‑Fi, VLANs, and Protect cameras. IDS/IPS
+              on the gateway, PoE to the edge, no monthly camera tax. Security
+              posture you can see in the controller.
+            </p>
+          </article>
+          <article>
+            <h3>Home Assistant + Apple</h3>
+            <p>
+              Local automations first. Bridge the scenes the family already expects
+              into Apple Home (Siri) and Google when useful — without putting every
+              bulb on the trusted SSID.
+            </p>
+          </article>
+        </div>
+
+        <ul class="point-list">
+          <li>
+            <strong>Home Assistant as the brain</strong>
+            <span
+              >Local automations, Zigbee/Matter hubs, and one place that still talks
+              to Apple Home and Google when you want Siri or Assistant.</span
+            >
+          </li>
+          <li>
+            <strong>HomeKit Bridge / Matter</strong>
+            <span
+              >Expose lights, locks, and scenes to Apple Home so the family keeps
+              using Siri without giving every gadget your Wi‑Fi password.</span
+            >
+          </li>
+          <li>
+            <strong>UniFi Protect on iPhone</strong>
+            <span
+              >Doorbell rings, package events, and camera history stay in Protect —
+              HA can react (lights on when someone walks up) without cloud NVR
+              fees.</span
+            >
+          </li>
+          <li>
+            <strong>Maintenance you actually own</strong>
+            <span
+              >Quarterly: UniFi updates, HA backups, VLAN audit. A living system
+              beats a locked black box.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section id="house" class="section" aria-labelledby="house-title">
+        <p class="eyebrow">From the electrical redlines</p>
+        <h2 id="house-title">8021 Blue Oak Way</h2>
+        <p class="meta">
+          Sean Brown · Monticello Homes · ~6,058 sq ft covered on a ~1‑acre lot
+        </p>
+        <p class="lead">Single-story ranch with vaulted Great Room</p>
+        <ul class="bullet-list">
+          <li>Primary + 3 bedrooms, Media, Study, Bonus, Drop Zone</li>
+          <li>3-car + 4th-car garage wing; long east driveway</li>
+          <li>Covered + extended rear patio; 100A pool stub</li>
+          <li>Stucco / masonry veneer — Wi‑Fi needs density, not hope</li>
+          <li>Slab on grade — run everything in attic / soffit while open</li>
+        </ul>
+        <aside class="callout">
+          <h3>What the drawings change about the build</h3>
+          <p>
+            Slab-on-grade and masonry/stucco mean: pull Cat6A in the attic and
+            soffits while you can, plan more APs than a wood-frame open plan would
+            need, and treat exterior camera mounts as real masonry work. Redlines
+            already call out landscape / soffit / Xmas timed circuits — perfect HA
+            targets later.
+          </p>
+        </aside>
+      </section>
+
+      <section id="vlans" class="section" aria-labelledby="vlan-title">
+        <p class="eyebrow">Segmentation</p>
+        <h2 id="vlan-title">VLAN map Sean can maintain</h2>
+        <p class="lead">
+          Five networks is enough for an Apple household without becoming a lab
+          project. Firewall: IoT and cameras cannot initiate to Trusted; Home
+          Assistant sits on Trusted and reaches IoT on purpose.
+        </p>
+        <div class="table-wrap" role="region" aria-label="VLAN table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">VLAN</th>
+                <th scope="col">Name</th>
+                <th scope="col">Subnet</th>
+                <th scope="col">Wi‑Fi</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="vlan-tag">10</span></td>
+                <td>Trusted</td>
+                <td><code>10.10.10.0/24</code></td>
+                <td>BlueOak</td>
+                <td>Phones, Macs, iPads, Apple TV — full LAN + internet</td>
+              </tr>
+              <tr>
+                <td><span class="vlan-tag">20</span></td>
+                <td>IoT</td>
+                <td><code>10.10.20.0/24</code></td>
+                <td>BlueOak-IoT</td>
+                <td>Smart plugs, lights, sensors that need cloud or HA</td>
+              </tr>
+              <tr>
+                <td><span class="vlan-tag">30</span></td>
+                <td>Cameras</td>
+                <td><code>10.10.30.0/24</code></td>
+                <td>wired preferred</td>
+                <td>UniFi Protect only — isolated from guests &amp; toys</td>
+              </tr>
+              <tr>
+                <td><span class="vlan-tag">40</span></td>
+                <td>Guest</td>
+                <td><code>10.10.40.0/24</code></td>
+                <td>BlueOak-Guest</td>
+                <td>Visitors — internet only, client isolation on</td>
+              </tr>
+              <tr>
+                <td><span class="vlan-tag">50</span></td>
+                <td>Work / Lab</td>
+                <td><code>10.10.50.0/24</code></td>
+                <td>BlueOak-Lab</td>
+                <td>Optional: work laptop or tinkering VLAN</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="placement" class="section" aria-labelledby="placement-title">
+        <p class="eyebrow">Efficient from the floor plan</p>
+        <h2 id="placement-title">Where the gear earns its keep</h2>
+        <p class="lead">
+          Utility / Drop Zone as head-end. Coverage cells for the ranch wings.
+          Cameras aimed at the long driveway, foyer, garage, and rear patio — not
+          every eave.
+        </p>
+        <ol class="place-list">
+          <li>
+            <span class="place-index">01</span>
+            <div>
+              <h3>Utility / Drop Zone</h3>
+              <p class="place-gear">
+                Cloud Gateway + PoE switch + HA mini PC / NUC + UPS
+              </p>
+              <p class="place-why">
+                Central to garage wing and structured wiring; short PoE runs to
+                foyer and garage cameras.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="place-index">02</span>
+            <div>
+              <h3>Great Room / Kitchen</h3>
+              <p class="place-gear">
+                Ceiling U7 Pro (or wall Pro if vault fights you)
+              </p>
+              <p class="place-why">
+                Open volume + stone/stucco; one strong AP beats three weak
+                extenders.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="place-index">03</span>
+            <div>
+              <h3>Primary wing</h3>
+              <p class="place-gear">U7 Lite or second U7 Pro</p>
+              <p class="place-why">Far end of the ranch plan needs its own cell.</p>
+            </div>
+          </li>
+          <li>
+            <span class="place-index">04</span>
+            <div>
+              <h3>Bedroom 3/4 / Bonus</h3>
+              <p class="place-gear">U7 Lite</p>
+              <p class="place-why">
+                North wing coverage without overdriving the Great Room channel
+                plan.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="place-index">05</span>
+            <div>
+              <h3>Garage / driveway</h3>
+              <p class="place-gear">
+                Outdoor AP (optional) + G6 Bullet on driveway approach
+              </p>
+              <p class="place-why">
+                Long driveway from Blue Oak Way; masonry kills indoor AP spill.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="place-index">06</span>
+            <div>
+              <h3>Front porch / foyer</h3>
+              <p class="place-gear">Doorbell Lite (PoE) + soffit G6 Bullet or Turret</p>
+              <p class="place-why">
+                G4 Doorbell Pro is notify-only on the US store; Lite is in cart
+                today.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="place-index">07</span>
+            <div>
+              <h3>Rear covered patio</h3>
+              <p class="place-gear">
+                Outdoor Flex / Bullet + patio speakers already on the electrical
+                plan
+              </p>
+              <p class="place-why">
+                Extended patio is living space — cover it for cameras and Wi‑Fi.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="estimates" class="section" aria-labelledby="estimates-title">
+        <p class="eyebrow">Rough order of magnitude</p>
+        <h2 id="estimates-title">Phased estimates</h2>
+        <p class="lead">
+          Hardware ranges from Ubiquiti US list prices (Nov 2026). Labor is
+          separate — especially exterior camera mounts through stucco/masonry.
+        </p>
+        <div id="estimates-grid" class="estimates-grid"></div>
+        <p id="estimate-summary" class="estimate-summary"></p>
+      </section>
+
+      <section id="bom" class="section" aria-labelledby="bom-title">
+        <p class="eyebrow">Shopping list</p>
+        <h2 id="bom-title">Suggested bill of materials</h2>
+        <p class="lead">
+          Edit <code>js/plan.js</code> when prices or stock change. Optional lines
+          are nice-to-haves, not day-one requirements.
+        </p>
+        <div class="table-wrap" role="region" aria-label="Bill of materials">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Item</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Line</th>
+                <th scope="col">Stock</th>
+              </tr>
+            </thead>
+            <tbody id="bom-body"></tbody>
+          </table>
+        </div>
+        <div class="bom-totals">
+          <div>
+            <span>Recommended (excl. optional)</span>
+            <strong id="bom-recommended">—</strong>
+          </div>
+          <div>
+            <span>Full list total</span>
+            <strong id="bom-total">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="stock" class="section" aria-labelledby="stock-title">
+        <p class="eyebrow">Doorbell reality check</p>
+        <h2 id="stock-title">UniFi store — doorbells</h2>
+        <p id="store-stamp" class="stamp"></p>
+        <ul id="doorbell-stock" class="stock-list"></ul>
+        <p id="price-disclaimer" class="disclaimer"></p>
+      </section>
+
+      <section id="next" class="section" aria-labelledby="next-title">
+        <p class="eyebrow">How to help Sean</p>
+        <h2 id="next-title">Next steps</h2>
+        <div class="next-grid">
+          <article>
+            <h3>1. Confirm ISP + rack spot</h3>
+            <p>
+              Utility / Drop Zone for gateway, PoE switch, HA host, and UPS. Measure
+              PoE budget before adding every camera.
+            </p>
+          </article>
+          <article>
+            <h3>2. Pull cable while open</h3>
+            <p>
+              Cat6A to AP locations, porch doorbell, driveway/garage/patio camera
+              points, and a couple spare drops in Media / Study / Great Room TV
+              wall.
+            </p>
+          </article>
+          <article>
+            <h3>3. Phase the spend</h3>
+            <p>
+              Spine first (VLANs that work), Protect second, automation third so the
+              family always has a working network.
+            </p>
+          </article>
+          <article>
+            <h3>4. Keep a maintenance rhythm</h3>
+            <p>
+              Quarterly UniFi + HA updates, Protect retention check, IoT inventory.
+              Matches what Sean asked for.
+            </p>
+          </article>
+        </div>
+
+        <div class="reply">
+          <h3>Reply you can send</h3>
+          <blockquote>
+            Morning — happy to help plan this. For your place I’d go UniFi for the
+            network and cameras (solid security, no monthly fees) and Home Assistant
+            for automation so you still get Siri / Google with the Apple gear. We’ll
+            split Trusted / IoT / Cameras / Guest VLANs, put the brain in the utility
+            area near the Drop Zone, and phase it so you’re never down. G4 doorbells
+            are out of stock right now; Doorbell Lite is available. I put ideas and
+            rough estimates on a simple page we can walk through together.
+          </blockquote>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Blue Oak Network · draft plan for Sean Brown · not a formal quote · prices
+        change
+      </p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
